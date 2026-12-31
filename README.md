@@ -42,3 +42,7 @@ Alice's Adventures in Wonderland はProject Gutenberg(パブリックドメイ�
 
 ## 環境の作り直し
 `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`
+
+## ライセンス
+MIT License(`LICENSE`)。ただし `sample/` のNoto Sans JPはSIL Open Font License 1.1(`sample/OFL.txt`)、
+`static/samples.json` の文章は上記の各出典による。
