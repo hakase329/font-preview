@@ -1,0 +1,18 @@
+[Unit]
+Description=Font preview web app
+After=network.target
+
+[Service]
+User=hakase329
+WorkingDirectory=/home/hakase329/workspace/font-preview
+ExecStart=/home/hakase329/workspace/font-preview/.venv/bin/python app.py
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/hakase329/workspace/font-preview
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>フォントプレビュー</title>
+<link rel="icon" href="static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<aside class="library">
+  <header class="library-head">
+    <h1>フォントプレビュー</h1>
+    <button id="reload" type="button" title="フォルダを読み直す">更新</button>
+  </header>
+  <input id="search" type="search" placeholder="名前・ファイル名で絞り込み" aria-label="フォントを絞り込む">
+  <p id="notice" class="notice" hidden></p>
+  <nav id="list" aria-label="フォント一覧"></nav>
+  <details id="errors" class="side-details" hidden><summary></summary><ul></ul></details>
+  <details id="orphans" class="side-details" hidden><summary></summary><ul></ul></details>
+</aside>
+
+<main id="main" hidden>
+  <header class="title">
+    <div>
+      <h2 id="name"></h2>
+      <p id="sub"></p>
+    </div>
+    <p id="load" role="status"></p>
+  </header>
+
+  <p id="repaired" class="repaired" role="status" hidden></p>
+
+  <section class="controls" aria-label="表示設定">
+    <label>大きさ <input id="size" type="range" min="10" max="120" value="24"><output id="sizeOut"></output></label>
+    <label>行間 <input id="leading" type="range" min="1" max="3" step="0.05" value="1.8"><output id="leadingOut"></output></label>
+    <label>字間 <input id="tracking" type="range" min="-0.1" max="0.5" step="0.01" value="0"><output id="trackingOut"></output></label>
+    <span id="axes" class="axes"></span>
+    <label class="check"><input id="invert" type="checkbox"> 黒地に白</label>
+  </section>
+  <details id="featureBox" class="features"><summary>OpenType機能</summary><div id="features"></div></details>
+
+  <div class="tabs" role="tablist" aria-label="表示内容">
+    <button role="tab" id="tab-text" data-tab="text" aria-controls="panel">文章</button>
+    <button role="tab" id="tab-lang" data-tab="lang" aria-controls="panel">多国語</button>
+    <button role="tab" id="tab-glyph" data-tab="glyph" aria-controls="panel">記号・グリフ</button>
+    <button role="tab" id="tab-code" data-tab="code" aria-controls="panel">コード</button>
+    <button role="tab" id="tab-free" data-tab="free" aria-controls="panel">自由入力</button>
+  </div>
+  <div id="options" class="options"></div>
+  <section id="panel" role="tabpanel" class="sheet" tabindex="0"></section>
+</main>
+
+<aside id="info" class="info" hidden>
+  <section>
+    <h3><label for="comment">コメント</label></h3>
+    <textarea id="comment" rows="7" maxlength="20000" placeholder="使いどころ、気になった字形など"></textarea>
+    <div class="save-row">
+      <button id="save" type="button" class="primary">保存</button>
+      <span id="saveState" role="status"></span>
+    </div>
+    <p id="commentMeta" class="small"></p>
+  </section>
+  <section>
+    <h3>フォント情報</h3>
+    <dl id="meta"></dl>
+  </section>
+</aside>
+<p id="fatal" class="fatal" role="alert" hidden></p>
+<script src="static/app.js" type="module"></script>
+</body>
+</html>
